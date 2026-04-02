@@ -11,11 +11,12 @@ services:
       - key: PORT
         value: 10000
 
-  - type: static_site
+  - type: web
     name: prop-intel-web
+    runtime: static
     rootDir: frontend
     buildCommand: npm install && npm run build
-    publishPath: dist
+    staticPublishPath: ./frontend/dist
     envVars:
       - key: VITE_API_BASE_URL
         value: https://prop-intel-api.onrender.com
