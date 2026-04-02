@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: prop-intel-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: PORT
+        value: 10000
+
+  - type: static_site
+    name: prop-intel-web
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    publishPath: dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://prop-intel-api.onrender.com
